@@ -1,0 +1,36 @@
+# AutoDL/GPU 默认训练配置。
+# 当前默认指向 brats2018_20cases，若要训练完整 285 个训练病例，
+# 请把 data_root 改成完整训练集路径，并将 max_cases 留空或调大。
+
+device: gpu                         # 运行设备：GPU
+run_name: brats2018_20cases_gpu     # 实验名称，用于结果目录命名
+data_root: ./data/brats2018_20cases # 默认数据路径
+
+patch_size: [128, 128, 128]         # GPU 训练输入 3D patch 大小
+preprocess_mode: resize             # 将病例缩放到 patch_size
+n4_bias_correction: false           # N4 偏置校正，默认关闭
+num_levels: 6                       # 网络层级数
+batch_size: 1                       # 3D 分割建议保持 1
+epochs: 100                         # 默认正式训练轮数
+base_channels: 8                    # 基础通道数
+learning_rate: 0.0005               # 初始学习率，在这里修改
+loss: dice                          # 使用 Dice 损失
+num_workers: 4                      # Linux/AutoDL 多 worker 加载数据
+augmentation: true                  # 开启数据增强
+
+metrics: [dsc, hd95]                # 测试指标
+num_classes: 4                      # 背景 + 3 个肿瘤类别
+modalities: [Flair, T2, T1, T1c]    # 输入 MRI 模态顺序
+
+synthetic_if_empty: false           # 不使用假数据
+max_cases: 20                       # 当前最多读取 20 个病例；完整训练请留空
+dataset_fraction: 1.0               # 数据使用比例
+validation_split: 0.2               # 20% 作为验证集
+
+checkpoint_dir: ./checkpoints       # 兼容旧版默认目录
+results_dir: ./results              # 兼容旧版默认目录
+train_result_root: ./result/train   # 训练结果目录
+test_result_root: ./result/test     # 测试结果目录
+max_preview_images: 5               # 测试最多保存 5 张预览图
+deep_supervision: true              # 启用深监督
+print_summary: true                 # 打印模型结构，嫌长可改 false

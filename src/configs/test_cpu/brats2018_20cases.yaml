@@ -1,0 +1,32 @@
+# BraTS2018 20-case CPU test config.
+device: cpu
+run_name: brats2018_20cases_cpu
+data_root: ./data/brats2018_20cases
+patch_size: [32, 32, 32]
+preprocess_mode: resize
+n4_bias_correction: false
+num_levels: 4
+batch_size: 1
+epochs: 2
+base_channels: 4
+learning_rate: 0.0005
+loss: dice
+num_workers: 0
+augmentation: false
+metrics: [dsc, hd95]
+num_classes: 4
+modalities: [Flair, T2, T1, T1c]
+synthetic_if_empty: false
+synthetic_cases: 2
+max_cases: 20
+dataset_fraction: 1.0
+validation_split: 0.2
+checkpoint_dir: ./checkpoints
+results_dir: ./results
+train_result_root: ./result/train
+test_result_root: ./result/test
+max_preview_images: 5
+deep_supervision: true
+print_summary: false
+test_case_count: all
+save_metric_charts: true

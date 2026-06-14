@@ -1,0 +1,30 @@
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Virtual environments and local env files
+.venv/
+venv/
+.env
+
+# IDE settings
+.idea/
+.vscode/
+
+# Large datasets, model checkpoints, and generated outputs
+src/data/
+src/result/
+src/checkpoints/
+outputs/
+
+# Medical image, model, and array artifacts
+*.keras
+*.h5
+*.nii
+*.nii.gz
+*.npy
+*.npz
+
+# Logs and temporary files
+*.log
+*.tmp

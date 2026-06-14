@@ -1,0 +1,12 @@
+h5py
+numpy
+scipy
+scikit-image
+SimpleITK
+nibabel
+medpy
+tqdm
+matplotlib
+pandas
+pyyaml
+tensorflow>=2.12

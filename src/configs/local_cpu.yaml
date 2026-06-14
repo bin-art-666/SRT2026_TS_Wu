@@ -1,0 +1,82 @@
+# 本地 CPU 快速测试配置。目标是验证流程能跑通，不追求最终精度。
+
+# 运行设备。Windows 本地 TensorFlow 通常只能用 CPU。
+device: cpu
+
+# 本次实验名称，会用于 result/train/<run_name>_<timestamp> 目录命名。
+run_name: brats2018_20cases_cpu
+
+# 数据集路径。相对路径会以 src/ 目录为根目录解析。
+data_root: ./data/brats2018_20cases
+
+# 输入 3D patch 大小：[深度, 高度, 宽度]。CPU 测试用 32³，速度快但精度有限。
+patch_size: [32, 32, 32]
+
+# 预处理方式。resize 表示把病例缩放到 patch_size。
+preprocess_mode: resize
+
+# 是否做 N4 偏置场校正。更接近医学预处理，但速度慢，本地测试关闭。
+n4_bias_correction: false
+
+# 编码器/解码器层级数。patch_size 太小时不能设置太深。
+num_levels: 4
+
+# 批大小。3D 分割显存/内存占用大，通常为 1。
+batch_size: 1
+
+# 训练轮数。本地测试少跑几轮即可。
+epochs: 3
+
+# 基础通道数。越大模型越强，但更慢、更占显存。
+base_channels: 4
+
+# 初始学习率。训练代码会传给 Adam 优化器。
+learning_rate: 0.0005
+
+# 损失函数。dice 表示 soft_dice_loss。
+loss: dice
+
+# 数据加载 worker 数。Windows 本地设 0 更稳定。
+num_workers: 0
+
+# 是否启用数据增强。本地快速测试关闭。
+augmentation: false
+
+# 测试指标：dsc 是 Dice 相似系数，hd95 是 95% Hausdorff 距离。
+metrics: [dsc, hd95]
+
+# 类别数。0 为背景，1/2/3 为肿瘤相关类别。
+num_classes: 4
+
+# 输入 MRI 模态顺序，必须和模型期望一致。
+modalities: [Flair, T2, T1, T1c]
+
+# 找不到真实数据时是否生成假数据。正式/测试真实数据时关闭。
+synthetic_if_empty: false
+synthetic_cases: 2
+
+# 最多使用多少个病例。当前 20 病例子集全部使用。
+max_cases: 20
+
+# 数据使用比例。1.0 表示使用 max_cases 限制内的全部数据。
+dataset_fraction: 1.0
+
+# 验证集比例。0.2 表示 80% 训练、20% 验证。
+validation_split: 0.2
+
+# 兼容旧路径的默认目录；当前训练主要保存到 train_result_root。
+checkpoint_dir: ./checkpoints
+results_dir: ./results
+
+# 训练结果和测试结果的根目录。
+train_result_root: ./result/train
+test_result_root: ./result/test
+
+# 测试阶段最多保存多少张预测预览图。
+max_preview_images: 5
+
+# 是否启用深监督。
+deep_supervision: true
+
+# 是否在终端打印完整模型结构。CPU 测试关闭，结构仍会保存到 model_summary.txt。
+print_summary: false

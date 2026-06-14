@@ -1,0 +1,31 @@
+# BraTS2018 20-case GPU test config.
+device: gpu
+run_name: brats2018_20cases_gpu
+data_root: ./data/brats2018_20cases
+patch_size: [128, 128, 128]
+preprocess_mode: resize
+n4_bias_correction: false
+num_levels: 6
+batch_size: 1
+epochs: 80
+base_channels: 8
+learning_rate: 0.0005
+loss: dice
+num_workers: 4
+augmentation: true
+metrics: [dsc, hd95]
+num_classes: 4
+modalities: [Flair, T2, T1, T1c]
+synthetic_if_empty: false
+max_cases: 20
+dataset_fraction: 1.0
+validation_split: 0.2
+checkpoint_dir: ./checkpoints
+results_dir: ./results
+train_result_root: ./result/train
+test_result_root: ./result/test
+max_preview_images: 5
+deep_supervision: true
+print_summary: true
+test_case_count: all
+save_metric_charts: true

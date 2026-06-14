@@ -1,0 +1,36 @@
+# BraTS2018 20 个完整病例的 CPU 测试配置。
+# 用于快速验证数据读取、训练、测试和可视化流程。
+
+device: cpu                         # 运行设备：CPU
+run_name: brats2018_20cases_cpu     # 实验名称，用于结果目录命名
+data_root: ./data/brats2018_20cases # 20 个病例子集路径
+
+patch_size: [32, 32, 32]            # 输入 patch 大小，CPU 测试用小尺寸
+preprocess_mode: resize             # 将病例缩放到 patch_size
+n4_bias_correction: false           # 是否做 N4 偏置校正，CPU 测试关闭
+num_levels: 4                       # 网络层级数
+batch_size: 1                       # 3D 分割通常 batch_size 为 1
+epochs: 2                           # 快速测试训练轮数
+base_channels: 4                    # 基础通道数，越大模型越重
+learning_rate: 0.0005               # 初始学习率，在这里修改
+loss: dice                          # 使用 Dice 损失
+num_workers: 0                      # Windows/CPU 测试设 0 更稳
+augmentation: false                 # CPU 快速测试关闭数据增强
+
+metrics: [dsc, hd95]                # 测试指标
+num_classes: 4                      # 背景 + 3 个肿瘤类别
+modalities: [Flair, T2, T1, T1c]    # 输入 MRI 模态顺序
+
+synthetic_if_empty: false           # 不使用假数据
+synthetic_cases: 2                  # synthetic_if_empty=true 时才生效
+max_cases: 20                       # 最多读取 20 个病例
+dataset_fraction: 1.0               # 默认使用全部 20 个病例
+validation_split: 0.2               # 20% 作为验证集
+
+checkpoint_dir: ./checkpoints       # 兼容旧版默认目录
+results_dir: ./results              # 兼容旧版默认目录
+train_result_root: ./result/train   # 训练结果目录
+test_result_root: ./result/test     # 测试结果目录
+max_preview_images: 5               # 测试最多保存 5 张预览图
+deep_supervision: true              # 启用深监督
+print_summary: false                # 不在终端打印长模型表
