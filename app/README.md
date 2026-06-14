@@ -9,6 +9,9 @@ dataset code, or configuration files.
 ```powershell
 cd D:\srt2026\teacher_student
 streamlit run app\app.py
+
+
+python.exe -m streamlit run app\app.py
 ```
 
 If Streamlit is not installed in the active environment:
