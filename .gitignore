@@ -15,6 +15,7 @@ venv/
 src/data/
 src/result/
 src/checkpoints/
+outputs/
 
 # Medical image, model, and array artifacts
 *.keras
