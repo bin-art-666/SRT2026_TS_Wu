@@ -1,0 +1,1 @@
+Slide size: 1280x720. Palette: slate background, blue technical accent, green/red region accents. Typography: clean sans. Visual grammar: direct evidence images, pipeline diagrams, metric boxes, restrained engineering style.

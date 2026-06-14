@@ -1,0 +1,148 @@
+{
+  "output": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\HTSNet_BraTS_项目汇报PPT.pptx",
+  "outputBytes": 130314,
+  "slideCount": 13,
+  "slideSize": {
+    "width": 1280,
+    "height": 720
+  },
+  "previewDir": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\preview",
+  "previewPaths": [
+    "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\preview\\slide-01.png",
+    "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\preview\\slide-02.png",
+    "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\preview\\slide-03.png",
+    "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\preview\\slide-04.png",
+    "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\preview\\slide-05.png",
+    "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\preview\\slide-06.png",
+    "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\preview\\slide-07.png",
+    "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\preview\\slide-08.png",
+    "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\preview\\slide-09.png",
+    "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\preview\\slide-10.png",
+    "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\preview\\slide-11.png",
+    "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\preview\\slide-12.png",
+    "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\preview\\slide-13.png"
+  ],
+  "layoutDir": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\layout",
+  "layoutResults": [
+    {
+      "layoutPath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\layout\\slide-01.layout.json"
+    },
+    {
+      "layoutPath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\layout\\slide-02.layout.json"
+    },
+    {
+      "layoutPath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\layout\\slide-03.layout.json"
+    },
+    {
+      "layoutPath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\layout\\slide-04.layout.json"
+    },
+    {
+      "layoutPath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\layout\\slide-05.layout.json"
+    },
+    {
+      "layoutPath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\layout\\slide-06.layout.json"
+    },
+    {
+      "layoutPath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\layout\\slide-07.layout.json"
+    },
+    {
+      "layoutPath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\layout\\slide-08.layout.json"
+    },
+    {
+      "layoutPath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\layout\\slide-09.layout.json"
+    },
+    {
+      "layoutPath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\layout\\slide-10.layout.json"
+    },
+    {
+      "layoutPath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\layout\\slide-11.layout.json"
+    },
+    {
+      "layoutPath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\layout\\slide-12.layout.json"
+    },
+    {
+      "layoutPath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\layout\\slide-13.layout.json"
+    }
+  ],
+  "contactSheet": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\preview\\contact-sheet.png",
+  "slides": [
+    {
+      "index": 1,
+      "requestedSlideNumber": 1,
+      "modulePath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\slides\\slide-01.mjs",
+      "exportName": "slide01"
+    },
+    {
+      "index": 2,
+      "requestedSlideNumber": 2,
+      "modulePath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\slides\\slide-02.mjs",
+      "exportName": "slide02"
+    },
+    {
+      "index": 3,
+      "requestedSlideNumber": 3,
+      "modulePath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\slides\\slide-03.mjs",
+      "exportName": "slide03"
+    },
+    {
+      "index": 4,
+      "requestedSlideNumber": 4,
+      "modulePath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\slides\\slide-04.mjs",
+      "exportName": "slide04"
+    },
+    {
+      "index": 5,
+      "requestedSlideNumber": 5,
+      "modulePath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\slides\\slide-05.mjs",
+      "exportName": "slide05"
+    },
+    {
+      "index": 6,
+      "requestedSlideNumber": 6,
+      "modulePath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\slides\\slide-06.mjs",
+      "exportName": "slide06"
+    },
+    {
+      "index": 7,
+      "requestedSlideNumber": 7,
+      "modulePath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\slides\\slide-07.mjs",
+      "exportName": "slide07"
+    },
+    {
+      "index": 8,
+      "requestedSlideNumber": 8,
+      "modulePath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\slides\\slide-08.mjs",
+      "exportName": "slide08"
+    },
+    {
+      "index": 9,
+      "requestedSlideNumber": 9,
+      "modulePath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\slides\\slide-09.mjs",
+      "exportName": "slide09"
+    },
+    {
+      "index": 10,
+      "requestedSlideNumber": 10,
+      "modulePath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\slides\\slide-10.mjs",
+      "exportName": "slide10"
+    },
+    {
+      "index": 11,
+      "requestedSlideNumber": 11,
+      "modulePath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\slides\\slide-11.mjs",
+      "exportName": "slide11"
+    },
+    {
+      "index": 12,
+      "requestedSlideNumber": 12,
+      "modulePath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\slides\\slide-12.mjs",
+      "exportName": "slide12"
+    },
+    {
+      "index": 13,
+      "requestedSlideNumber": 13,
+      "modulePath": "D:\\srt2026\\teacher_student\\outputs\\teacher_student_report\\ppt_workspace\\slides\\slide-13.mjs",
+      "exportName": "slide13"
+    }
+  ]
+}

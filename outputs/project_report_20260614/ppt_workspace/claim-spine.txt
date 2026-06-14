@@ -1,0 +1,3 @@
+Thesis: The project has evolved from HTS-Net reproduction code into a usable segmentation workflow with training, testing, inference, result tracking, and a visual entry point.
+Audience: project advisor / defense committee / developer maintainer.
+Arc: dataset -> preprocessing -> model -> training -> evaluation -> engineering productization -> next steps.

@@ -1,0 +1,1 @@
+12 slides with varied layouts: dark cover, pipeline proof, prose+diagram, metric evidence, engineering summary, next steps. No repeated card-grid cadence.

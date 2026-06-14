@@ -1,0 +1,4 @@
+task mode: create
+primary deck-profile: engineering-platform
+required proof objects: pipeline map, architecture map, metric evidence, engineering structure
+QA gates: technical labels preserved, no vague platform slogans, diagrams match code behavior
