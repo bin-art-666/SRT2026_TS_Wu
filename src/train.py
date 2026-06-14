@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 from datetime import datetime
 import os
 from pathlib import Path
@@ -10,8 +11,8 @@ import yaml
 
 from datasets.brats_dataset import make_dataset
 from losses.dice_loss import dice_ce_loss, soft_dice_loss
-from models.hts_net import model_from_config
-from utils.config import load_config, parse_config_arg, project_path
+from models.hts_net import custom_objects, model_from_config
+from utils.config import default_config_path, load_config, project_path
 from utils.io import ensure_dir, save_json
 from utils.seed import set_seed
 from utils.visualization import save_prediction_preview, save_training_curves
@@ -32,6 +33,27 @@ def configure_device() -> dict:
         names.append(gpu.name)
     print(f"Using GPU: {', '.join(names)}")
     return {"device": "GPU", "gpus": names}
+
+
+def parse_train_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Train HTS-Net on BraTS-style data.")
+    parser.add_argument(
+        "--config",
+        default=None,
+        help="Path to a yaml config file.",
+    )
+    parser.add_argument(
+        "--resume_checkpoint",
+        default=None,
+        help=(
+            "Optional .keras checkpoint or training run directory to continue from. "
+            "If a directory is given, best_model.keras is preferred over last_model.keras."
+        ),
+    )
+    args = parser.parse_args()
+    if args.config is None:
+        args.config = default_config_path()
+    return args
 
 
 def prompt_dataset_fraction(default_value: float) -> float:
@@ -90,12 +112,63 @@ def loss_from_config(cfg: dict):
     raise ValueError(f"Unsupported loss: {loss_name}")
 
 
+def resolve_resume_checkpoint(cfg: dict, value: str | None) -> Path | None:
+    if not value:
+        return None
+
+    path = project_path(cfg, value)
+    if path.is_dir():
+        best_model = path / "best_model.keras"
+        last_model = path / "last_model.keras"
+        if best_model.exists():
+            return best_model
+        if last_model.exists():
+            return last_model
+        raise FileNotFoundError(
+            f"Resume directory does not contain best_model.keras or last_model.keras: {path}"
+        )
+    if not path.exists():
+        raise FileNotFoundError(f"Resume checkpoint not found: {path}")
+    return path
+
+
+def validate_resume_model_compatibility(model: tf.keras.Model, cfg: dict) -> None:
+    input_shape = model.input_shape
+    output_shape = model.output_shape
+    if isinstance(input_shape, list):
+        input_shape = input_shape[0]
+    if isinstance(output_shape, list):
+        output_shape = output_shape[0]
+
+    expected_patch = tuple(int(v) for v in cfg["patch_size"])
+    expected_modalities = len(list(cfg.get("modalities", ["Flair", "T2", "T1", "T1c"])))
+    expected_classes = int(cfg.get("num_classes", 4))
+    model_patch = tuple(int(v) for v in input_shape[1:4])
+    model_modalities = int(input_shape[-1])
+    model_classes = int(output_shape[-1])
+
+    errors = []
+    if model_patch != expected_patch:
+        errors.append(f"patch_size config {expected_patch} does not match model input {model_patch}")
+    if model_modalities != expected_modalities:
+        errors.append(
+            f"modalities count config {expected_modalities} does not match model input {model_modalities}"
+        )
+    if model_classes != expected_classes:
+        errors.append(f"num_classes config {expected_classes} does not match model output {model_classes}")
+    if errors:
+        raise ValueError("Cannot resume training because model and config are incompatible: " + "; ".join(errors))
+
+
 def main() -> None:
     started_at = datetime.now()
-    args = parse_config_arg("Train HTS-Net on BraTS-style data.")
+    args = parse_train_args()
     cfg = load_config(args.config)
     set_seed(int(cfg.get("seed", 42)))
     device_info = configure_device()
+    resume_checkpoint = resolve_resume_checkpoint(cfg, args.resume_checkpoint)
+    if resume_checkpoint is not None:
+        cfg["resume_checkpoint"] = str(resume_checkpoint)
     dataset_fraction = prompt_dataset_fraction(float(cfg.get("dataset_fraction", 1.0)))
     cfg["dataset_fraction"] = dataset_fraction
     run_dir = create_run_dir(cfg)
@@ -119,7 +192,20 @@ def main() -> None:
         repeat=True,
     )
 
-    model = model_from_config(cfg)
+    if resume_checkpoint is None:
+        model = model_from_config(cfg)
+        resume_mode = False
+        print("Starting training from a newly initialized model.")
+    else:
+        print(f"Resuming training from checkpoint: {resume_checkpoint}")
+        model = tf.keras.models.load_model(
+            resume_checkpoint,
+            custom_objects=custom_objects(),
+            compile=False,
+        )
+        validate_resume_model_compatibility(model, cfg)
+        resume_mode = True
+
     model.compile(
         optimizer=tf.keras.optimizers.Adam(learning_rate=float(cfg.get("learning_rate", 0.0005))),
         loss=loss_from_config(cfg),
@@ -194,6 +280,8 @@ def main() -> None:
         "config": str(Path(args.config)),
         "data_root": str(data_root),
         "run_dir": str(run_dir),
+        "resume": resume_mode,
+        "resume_checkpoint": str(resume_checkpoint) if resume_checkpoint is not None else None,
         "dataset_fraction": dataset_fraction,
         "discovered_cases": dataset_info["total_cases"],
         "selected_cases": dataset_info["selected_cases"],
